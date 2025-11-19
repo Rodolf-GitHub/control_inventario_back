@@ -5,7 +5,7 @@ class Producto(models.Model):
     def __str__(self):
         return self.nombre
 
-class TiendaProductoProoveedor(models.Model):
+class TiendaProductoProveedor(models.Model):
     tienda = models.ForeignKey('tienda.Tienda', on_delete=models.CASCADE)
     producto = models.ForeignKey(Producto, on_delete=models.CASCADE)
     proveedor = models.ForeignKey('proveedor.Proveedor', on_delete=models.CASCADE)
