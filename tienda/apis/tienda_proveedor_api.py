@@ -7,9 +7,9 @@ from django.shortcuts import get_object_or_404
 
 tienda_proveedor_router = Router(tags=["Tienda-Proveedor"])
 
-@tienda_proveedor_router.get("/tienda-proveedores/listar/", response=List[TiendaProveedorSchema])
-def listar_tienda_proveedores(request):
-    tienda_proveedores = TiendaProveedor.objects.select_related('tienda','proveedor').all()
+@tienda_proveedor_router.get("/tienda-proveedores/{tienda_id}/", response=List[TiendaProveedorSchema])
+def listar_tienda_proveedores(request, tienda_id: int):
+    tienda_proveedores = TiendaProveedor.objects.filter(tienda_id=tienda_id)
     return tienda_proveedores
 
 @tienda_proveedor_router.post("/tienda-proveedores/crear/", response=TiendaProveedorSchema)
